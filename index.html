@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anniversary Surprise</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .page {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 1s ease;
+    }
+
+    .page.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .page1 {
+      background: linear-gradient(to top left, #ff9a9e, #fad0c4);
+    }
+
+    .page1 h1 {
+      font-size: 2.5rem;
+      color: #fff;
+      margin-bottom: 30px;
+    }
+
+    .page1 button {
+      padding: 22px 35px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      background-color: #fff;
+      color: #ff4b5c;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    .page1 button:hover {
+      transform: scale(1.05);
+    }
+
+    .page2 {
+      background:black;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .message {
+      font-size: 2rem;
+      color: #ffcccc;
+      animation: fadeIn 2s ease forwards;
+      font-family: gergia , serif;
+    }
+
+    .message p{
+      padding: 50px;
+    }
+
+    .hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      width: 20px;
+      height: 20px;
+      position: absolute;
+      background-color: #ff4b5c;
+      transform: rotate(45deg);
+      animation: float 6s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      background-color: #ff4b5c;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0% {
+        bottom: -10%;
+        opacity: 0;
+        transform: translateX(0) rotate(45deg);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(20px) rotate(45deg);
+      }
+      100% {
+        bottom: 110%;
+        opacity: 0;
+        transform: translateX(-20px) rotate(45deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page page1" id="page1">
+    <h1>Something for you ❤</h1>
+    <button onclick="showPage2()">Click to Open</button>
+  </div>
+
+  <div class="page page2 hidden" id="page2">
+    <div class="hearts" id="hearts"></div>
+    <div class="message">
+      <h2>Happy 3rd Anniversary,To the love, <br> of myLovely Wife! 💖</h2>
+      <p>congratulation for another wonderful year of falling in love with each other
+
+My Love 💕</p>
+    </div>
+  </div>
+
+  <script>
+    function showPage2() {
+      document.getElementById("page1").classList.add("hidden");
+      document.getElementById("page2").classList.remove("hidden");
+      createHearts();
+    }
+
+    function createHearts() {
+      const heartContainer = document.getElementById("hearts");
+      for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDelay = Math.random() * 5 + "s";
+        heart.style.width = heart.style.height = (10 + Math.random() * 20) + "px";
+        heartContainer.appendChild(heart);
+      }
+    }
+  </script>
+
+</body>
+</html>
